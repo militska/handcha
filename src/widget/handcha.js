@@ -99,6 +99,7 @@ class Handcha extends HTMLElement {
       $('#prompt').textContent = 'Жду камеру…'
       $('#hint').textContent = 'Разреши доступ к камере в браузере.'
       face()
+      let cameraReady = false
       try {
         const stream = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: 'user' },
@@ -112,6 +113,7 @@ class Handcha extends HTMLElement {
         video.hidden = false
         await video.play()
         if (id !== session) return
+        cameraReady = true
         $('#prompt').textContent = 'Готовлюсь…'
         $('#hint').textContent = 'Загружаю модели распознавания.'
         model ??= loadModels().catch((error) => {
@@ -179,15 +181,21 @@ class Handcha extends HTMLElement {
         }
         frame = requestAnimationFrame(tick)
       } catch (error) {
-        if (id === session)
+        if (id !== session) return
+        if (cameraReady) {
+          console.error('Handcha: ошибка запуска распознавания', error)
           finish(
-            video.srcObject
-              ? 'Не удалось запустить проверку'
-              : 'Камера недоступна',
+            'Не удалось запустить распознавание',
+            'Обнови страницу и попробуй снова.',
+          )
+        } else {
+          finish(
+            'Камера недоступна',
             error.name === 'NotAllowedError'
               ? 'Разреши доступ к камере в настройках сайта.'
               : 'Проверь камеру и попробуй снова.',
           )
+        }
       }
     }
   }
