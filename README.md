@@ -37,3 +37,5 @@
 ## Модель
 
 В репозиторий включена [MediaPipe Gesture Recognizer, версия 1](https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task) в файле `public/gesture.task`. Скрипт `npm run assets` копирует WebAssembly из пакета `@mediapipe/tasks-vision` перед запуском и сборкой.
+
+Подробнее об определении ключевых точек руки читайте в [руководстве Google по MediaPipe Hand Landmarker для Python](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker?tab=Python&utm_source=chatgpt.com).
