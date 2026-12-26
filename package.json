@@ -7,7 +7,8 @@
     "build": "vite build",
     "assets": "mkdir -p public/wasm && cp node_modules/@mediapipe/tasks-vision/wasm/vision* public/wasm/",
     "predev": "npm run assets",
-    "prebuild": "npm run assets"
+    "prebuild": "npm run assets",
+    "test": "node --test"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^6.0.0",

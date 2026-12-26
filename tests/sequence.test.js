@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createSequence, headPose } from './sequence.js'
+import { createSequence, headPose } from '../src/recognition/sequence.js'
 
 test('head direction accounts for mirrored preview', () => {
   for (const [degrees, expected] of [[0, 'center'], [15, 'between'], [25, 'left'], [-25, 'right']]) {

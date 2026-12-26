@@ -1,5 +1,6 @@
-import { createSequence, headPose, holdTime } from './sequence.js'
-import { createFace } from './emmy.js'
+import { loadModels } from '../recognition/models.js'
+import { createSequence, headPose, holdTime } from '../recognition/sequence.js'
+import { createFace } from '../mascot/emmy.js'
 import template from './widget.html?raw'
 import styles from './widget.css?inline'
 
@@ -91,34 +92,6 @@ class Handcha extends HTMLElement {
       },
       { signal },
     )
-    async function load() {
-      const { FilesetResolver, GestureRecognizer, FaceLandmarker } =
-        await import('@mediapipe/tasks-vision')
-      const files = await FilesetResolver.forVisionTasks(
-        new URL(/* @vite-ignore */ 'wasm', import.meta.url).href,
-      )
-      const hands = await GestureRecognizer.createFromOptions(files, {
-        baseOptions: {
-          modelAssetPath: new URL(/* @vite-ignore */ 'gesture.task', import.meta.url).href,
-        },
-        runningMode: 'VIDEO',
-      })
-      try {
-        const faces = await FaceLandmarker.createFromOptions(files, {
-          baseOptions: {
-            modelAssetPath: new URL(/* @vite-ignore */ 'face_landmarker.task', import.meta.url).href,
-          },
-          runningMode: 'VIDEO',
-          numFaces: 2,
-          outputFaceBlendshapes: false,
-          outputFacialTransformationMatrixes: true,
-        })
-        return { hands, faces, close() { hands.close(); faces.close() } }
-      } catch (error) {
-        hands.close()
-        throw error
-      }
-    }
     $('#start').onclick = async () => {
       const id = ++session
       $('#start').hidden = true
@@ -141,7 +114,7 @@ class Handcha extends HTMLElement {
         if (id !== session) return
         $('#prompt').textContent = 'Готовлюсь…'
         $('#hint').textContent = 'Загружаю модели распознавания.'
-        model ??= load().catch((error) => {
+        model ??= loadModels().catch((error) => {
           model = null
           throw error
         })

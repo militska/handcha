@@ -1,5 +1,5 @@
-import './handcha.js'
-import { createFace } from './emmy.js'
+import '../src/widget/handcha.js'
+import { createFace } from '../src/mascot/emmy.js'
 import '@fontsource-variable/nunito'
 const $ = (selector) => document.querySelector(selector)
 const themeButton = $('#theme')
