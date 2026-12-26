@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Handcha · Демо капчи</title>
+  <link rel="icon" href="data:," />
+  <script>
+    try {
+      if (localStorage.getItem('handcha.theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    } catch {
+      /* Storage may be disabled. */
+    }
+  </script>
+  <link rel="stylesheet" href="/style.css" />
+  <header>
+    <strong><i aria-hidden="true">✦</i> Handcha</strong
+    ><span class="badge">Демо</span>
+    <button id="help">Как это работает?</button>
+    <button
+      id="theme"
+      type="button"
+      aria-label="Тёмная тема"
+      aria-pressed="false"
+    >
+      <svg
+        aria-hidden="true"
+        width="21"
+        height="21"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
+        <g class="sun">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+          />
+        </g>
+      </svg>
+    </button>
+  </header>
+  <main>
+    <section class="intro">
+      <div id="art" aria-hidden="true">
+        <div id="stars"></div>
+        <canvas width="800" height="700"></canvas>
+      </div>
+      <h1>Капча на жестах</h1>
+      <p>
+        Покажи Эмми четыре жеста, чтобы пройти проверку. Видео остаётся на
+        устройстве.
+      </p>
+    </section>
+    <section class="card">
+      <form>
+        <h2>Вход по почте</h2>
+        <label for="email">Электронная почта</label>
+        <input
+          id="email"
+          type="email"
+          value="demo@example.com"
+          autocomplete="off"
+          required
+        />
+        <handcha-captcha></handcha-captcha>
+        <button class="primary" disabled>
+          Получить ссылку <span aria-hidden="true">→</span>
+        </button>
+        <p>Демо без отправки писем</p>
+      </form>
+      <div id="success" hidden>
+        <h2 tabindex="-1">Проверка пройдена</h2>
+        <p>Форма приняла результат Handcha. Письмо не отправлено.</p>
+        <button class="primary" id="again">Попробовать ещё раз</button>
+      </div>
+    </section>
+  </main>
+  <dialog>
+    <h2>Как пройти проверку</h2>
+    Нажми «Я не робот» и разреши доступ к камере. Держи руку в кадре при хорошем
+    освещении и покажи четыре жеста по очереди. Удерживай каждый жест до
+    заполнения полоски. Если ошибёшься, повтори только текущий шаг. Лицо
+    показывать не нужно.
+    <p>
+      Эмми распознаёт жест в браузере. Камера выключится после проверки или
+      отмены.
+    </p>
+    <p>
+      Это демо. Результат не подтверждает личность и не даёт доступ к аккаунту.
+    </p>
+    <form method="dialog"><button>Понятно</button></form>
+  </dialog>
+  <script type="module" src="/main.js"></script>
+</html>

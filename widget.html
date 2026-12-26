@@ -1,0 +1,57 @@
+<button id="open" type="button" aria-haspopup="dialog">
+  <span id="box"></span><span id="status" aria-live="polite">Я не робот</span>
+  <span id="brand"
+    ><canvas width="800" height="700" aria-hidden="true"></canvas>Handcha</span
+  >
+</button>
+<dialog aria-labelledby="prompt">
+  <button id="close" aria-label="Закрыть" type="button">×</button>
+  <section id="stage">
+    <video muted playsinline hidden></video>
+    <canvas
+      width="800"
+      height="700"
+      role="img"
+      aria-label="Эмми — мятная звёздочка с глазами"
+    ></canvas>
+  </section>
+  <div class="steps" role="status" aria-atomic="true">
+    <span id="tag">HANDCHA</span>
+    <span id="remaining" hidden></span>
+  </div>
+  <div aria-live="polite">
+    <h2 id="prompt">Покажи четыре жеста</h2>
+    <p id="hint">
+      Включи камеру. Эмми подскажет, какой жест показать на каждом шаге.
+    </p>
+  </div>
+  <progress hidden aria-label="Удержание жеста" value="0"></progress>
+  <button id="start">
+    <svg
+      width="23"
+      height="23"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linejoin="round"
+    >
+      <rect x="2" y="5" width="14" height="14" rx="4" />
+      <path d="M16 10l6-4v12l-6-4z" /></svg
+    ><span>Включить камеру</span>
+  </button>
+  <button id="stop" hidden>Отмена</button>
+  <small
+    ><svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <rect x="5" y="10" width="14" height="11" rx="3" />
+      <path d="M8 10V7a4 4 0 018 0v3" /></svg
+    >Видео остаётся на устройстве</small
+  >
+</dialog>

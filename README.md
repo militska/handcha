@@ -1,0 +1,39 @@
+# Handcha
+
+Встраиваемый веб-компонент с проверкой жестами. Эмми просит показать четыре разных жеста из шести в случайном порядке. Распознавание работает в браузере с помощью MediaPipe и WebAssembly.
+
+[Попробовать в Пиксипете](https://moodypet.militska.ru/#login) — нажмите «Я не робот». Вводить почту и секретную фразу для демонстрации не нужно.
+
+**Это прототип.** Результат существует только в браузере. Для реальной авторизации нужна независимая серверная проверка. Нельзя доверять свойству verified на сервере.
+
+## Запуск
+
+Выполните `npm ci`, затем `npm run dev`. Откройте http://127.0.0.1:5173/. Команда `npm run build` создаёт dist с демонстрационной страницей и виджетом.
+
+## Встраивание
+
+Разместите содержимое dist (или распакованного архива) на сайте в каталоге /handcha/ с HTTPS. Сохраните структуру каталогов assets и wasm, файлы handcha.js и gesture.task. Раздавайте .wasm с типом application/wasm. Для демонстрации откройте /handcha/index.html.
+
+Пример для существующей формы
+
+```html
+<form>
+  <handcha-captcha></handcha-captcha>
+  <button id="continue" disabled>Продолжить</button>
+</form>
+<script type="module">
+  import '/handcha/handcha.js'
+  const widget = document.querySelector('handcha-captcha')
+  const button = document.querySelector('#continue')
+  widget.addEventListener('change', () => {
+    button.disabled = !widget.verified
+  })
+  widget.closest('form').addEventListener('reset', () => widget.reset())
+</script>
+```
+
+Вызовите widget.reset() после использования результата. Тема наследуется от CSS color-scheme. Модель запускается локально после разрешения на камеру.
+
+## Модель
+
+В репозиторий включена [MediaPipe Gesture Recognizer, версия 1](https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task) в файле `public/gesture.task`. Скрипт `npm run assets` копирует WebAssembly из пакета `@mediapipe/tasks-vision` перед запуском и сборкой.
