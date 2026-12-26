@@ -1,6 +1,6 @@
 # Handcha
 
-Встраиваемый веб-компонент с проверкой жестами. Эмми просит показать четыре разных жеста из шести в случайном порядке. Распознавание работает в браузере с помощью MediaPipe и WebAssembly.
+Встраиваемый веб-компонент с проверкой жестами. Эмми просит показать четыре разных жеста из шести. На первом и третьем шаге нужно смотреть прямо, на остальных — повернуть голову влево и вправо в случайном порядке. Жест и положение головы нужно удерживать вместе 500 мс. Если в кадре нет ровно одного лица в течение 1,5 секунды, проверка начинается заново. Распознавание работает в браузере с помощью MediaPipe и WebAssembly.
 
 [Попробовать в Пиксипете](https://moodypet.militska.ru/#login) — нажмите «Я не робот». Вводить почту и секретную фразу для демонстрации не нужно.
 
@@ -12,7 +12,7 @@
 
 ## Встраивание
 
-Разместите содержимое dist (или распакованного архива) на сайте в каталоге /handcha/ с HTTPS. Сохраните структуру каталогов assets и wasm, файлы handcha.js и gesture.task. Раздавайте .wasm с типом application/wasm. Для демонстрации откройте /handcha/index.html.
+Разместите содержимое dist (или распакованного архива) на сайте в каталоге /handcha/ с HTTPS. Сохраните структуру каталогов assets и wasm, файлы handcha.js и обе модели gesture.task и face_landmarker.task. Раздавайте .wasm с типом application/wasm. Для демонстрации откройте /handcha/index.html.
 
 Пример для существующей формы
 
@@ -34,7 +34,9 @@
 
 Вызовите widget.reset() после использования результата. Тема наследуется от CSS color-scheme. Модель запускается локально после разрешения на камеру.
 
-## Модель
+## Модели
+
+[MediaPipe Face Landmarker, версия 1](https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task) хранится в `public/face_landmarker.task`. Для оценки поворота используется матрица трансформации лица. Распознавание мимики отключено.
 
 В репозиторий включена [MediaPipe Gesture Recognizer, версия 1](https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task) в файле `public/gesture.task`. Скрипт `npm run assets` копирует WebAssembly из пакета `@mediapipe/tasks-vision` перед запуском и сборкой.
 

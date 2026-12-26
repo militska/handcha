@@ -3,10 +3,9 @@
   --ink: #211d40;
   --halo: #d7e7ff;
   --page: #f8f7ff;
-  --logo: #008c80;
   --line: #28205238;
   --shadow: #655cac54;
-  --star: #dd72a3;
+  --bubble: #dd72a3;
   --glow: #ff9ec6aa;
   --accent: #006f63;
   --text: #514e69;
@@ -22,10 +21,9 @@
   --ink: #fffbff;
   --halo: #333859;
   --page: #151121;
-  --logo: #89ffdc;
   --line: #ffffff31;
   --shadow: #0f0617;
-  --star: #ffc6dc;
+  --bubble: #ffc6dc;
   --glow: #ff88b8;
   --accent: #97f7df;
   --text: #cec5da;
@@ -73,10 +71,6 @@ strong {
   font-size: 26px;
   font-weight: 950;
   letter-spacing: -1px;
-}
-i {
-  color: var(--logo);
-  font: 36px/1 sans-serif;
 }
 button {
   background: none;
@@ -197,11 +191,15 @@ canvas {
     transform: translateY(-4%) rotate(3deg);
   }
 }
-#stars b {
+#bubbles b {
   position: absolute;
-  color: var(--star);
-  line-height: 1;
-  text-shadow: 0 0 14px var(--glow);
+  width: 0.8em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--bubble);
+  background: radial-gradient(circle at 32% 24%, white 10%, transparent 14%),
+    linear-gradient(150deg, #74ffdf80, transparent 55%, var(--glow));
+  opacity: 0.8;
 }
 h1,
 h2 {

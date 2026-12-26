@@ -1,4 +1,4 @@
-import { createSequence, holdTime } from './sequence.js'
+import { createSequence, headPose, holdTime } from './sequence.js'
 import { createFace } from './emmy.js'
 import template from './widget.html?raw'
 import styles from './widget.css?inline'
@@ -47,9 +47,9 @@ class Handcha extends HTMLElement {
       model?.then((m) => m.close()).catch(() => {})
     }
     $('#open').onclick = () => {
-      $('#prompt').textContent = 'Покажи четыре жеста'
+      $('#prompt').textContent = 'Четыре шага с Эмми'
       $('#hint').textContent =
-        'Включи камеру. Эмми подскажет, какой жест показать на каждом шаге.'
+        'Держи лицо и руку в кадре. Показывай жесты и поворачивай голову по подсказкам.'
       $('#start span').textContent = 'Включить камеру'
       face()
       modal.showModal()
@@ -92,17 +92,32 @@ class Handcha extends HTMLElement {
       { signal },
     )
     async function load() {
-      const { FilesetResolver, GestureRecognizer } =
+      const { FilesetResolver, GestureRecognizer, FaceLandmarker } =
         await import('@mediapipe/tasks-vision')
       const files = await FilesetResolver.forVisionTasks(
         new URL(/* @vite-ignore */ 'wasm', import.meta.url).href,
       )
-      return GestureRecognizer.createFromOptions(files, {
+      const hands = await GestureRecognizer.createFromOptions(files, {
         baseOptions: {
           modelAssetPath: new URL(/* @vite-ignore */ 'gesture.task', import.meta.url).href,
         },
         runningMode: 'VIDEO',
       })
+      try {
+        const faces = await FaceLandmarker.createFromOptions(files, {
+          baseOptions: {
+            modelAssetPath: new URL(/* @vite-ignore */ 'face_landmarker.task', import.meta.url).href,
+          },
+          runningMode: 'VIDEO',
+          numFaces: 2,
+          outputFaceBlendshapes: false,
+          outputFacialTransformationMatrixes: true,
+        })
+        return { hands, faces, close() { hands.close(); faces.close() } }
+      } catch (error) {
+        hands.close()
+        throw error
+      }
     }
     $('#start').onclick = async () => {
       const id = ++session
@@ -125,19 +140,19 @@ class Handcha extends HTMLElement {
         await video.play()
         if (id !== session) return
         $('#prompt').textContent = 'Готовлюсь…'
-        $('#hint').textContent = 'Загружаю модель распознавания.'
+        $('#hint').textContent = 'Загружаю модели распознавания.'
         model ??= load().catch((error) => {
           model = null
           throw error
         })
-        const recognizer = await model
+        const { hands, faces } = await model
         if (id !== session) return
         const update = createSequence()
         function render(state, hand) {
           if (state.done) {
             finish(
               'Получилось!',
-              'Все четыре жеста верны. Камера выключена.',
+              'Все четыре шага пройдены. Камера выключена.',
               true,
             )
             return
@@ -146,7 +161,7 @@ class Handcha extends HTMLElement {
           if (tag.textContent !== label) {
             tag.textContent = label
             const left = state.total - state.step + 1
-            remaining.textContent = left === 1 ? 'Остался 1 жест' : `Осталось ${left} жеста`
+            remaining.textContent = left === 1 ? 'Остался 1 шаг' : `Осталось ${left} шага`
             remaining.hidden = false
           }
           if ($('#prompt').textContent !== state.prompt)
@@ -171,11 +186,17 @@ class Handcha extends HTMLElement {
             return
           last = video.currentTime
           try {
-            const result = recognizer.recognizeForVideo(video, now)
+            const pose = headPose(faces.detectForVideo(video, now))
+            if (pose === 'missing' || pose === 'multiple') {
+              previous = now
+              render(update(now, null, pose))
+              return
+            }
+            const result = hands.recognizeForVideo(video, now)
             const hand = result.landmarks[0]?.[9],
               guess = result.gestures[0]?.[0]
             previous = now
-            render(update(now, guess), hand)
+            render(update(now, guess, pose), hand)
           } catch {
             finish(
               'Ошибка распознавания',

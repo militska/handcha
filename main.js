@@ -26,17 +26,16 @@ const face = createFace($('#art canvas'))
 for (const [x, y, size] of [
   [12, 28, 30],
   [20, 70, 16],
-  [79, 16, 19],
+  [84, 12, 19],
   [84, 58, 38],
   [6, 54, 9],
   [89, 36, 10],
   [29, 8, 8],
-  [74, 80, 9],
+  [79, 85, 9],
 ]) {
-  const star = document.createElement('b')
-  star.textContent = '✦'
-  star.style.cssText = 'left:' + x + '%;top:' + y + '%;font-size:' + size + 'px'
-  $('#stars').append(star)
+  const bubble = document.createElement('b')
+  bubble.style.cssText = 'left:' + x + '%;top:' + y + '%;font-size:' + size + 'px'
+  $('#bubbles').append(bubble)
 }
 const widget = $('handcha-captcha')
 const form = $('form')

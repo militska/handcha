@@ -1,7 +1,7 @@
 <button id="open" type="button" aria-haspopup="dialog">
   <span id="box"></span><span id="status" aria-live="polite">Я не робот</span>
   <span id="brand"
-    ><canvas width="800" height="700" aria-hidden="true"></canvas>Handcha</span
+    ><canvas width="96" height="84" aria-hidden="true"></canvas>Handcha</span
   >
 </button>
 <dialog aria-labelledby="prompt">
@@ -12,7 +12,7 @@
       width="800"
       height="700"
       role="img"
-      aria-label="Эмми — мятная звёздочка с глазами"
+      aria-label="Эмми — мятный аксолотль"
     ></canvas>
   </section>
   <div class="steps" role="status" aria-atomic="true">
@@ -20,12 +20,12 @@
     <span id="remaining" hidden></span>
   </div>
   <div aria-live="polite">
-    <h2 id="prompt">Покажи четыре жеста</h2>
+    <h2 id="prompt">Четыре шага с Эмми</h2>
     <p id="hint">
-      Включи камеру. Эмми подскажет, какой жест показать на каждом шаге.
+      Держи лицо и руку в кадре. Показывай жесты и поворачивай голову по подсказкам.
     </p>
   </div>
-  <progress hidden aria-label="Удержание жеста" value="0"></progress>
+  <progress hidden aria-label="Удержание позы" value="0"></progress>
   <button id="start">
     <svg
       width="23"
